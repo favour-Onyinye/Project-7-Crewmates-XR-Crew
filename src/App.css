@@ -522,3 +522,43 @@
     font-size: 36px;
   }
 }
+
+
+/* DELETE CREWMATE BUTTON */
+
+.btn-danger {
+  background: #dc2626;
+  color: #ffffff;
+  border: 1px solid #ef4444;
+}
+
+.btn-danger:hover {
+  background: #b91c1c;
+}
+
+.btn-danger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.edit-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.edit-actions .btn-danger {
+  margin-left: auto;
+}
+
+@media (max-width: 600px) {
+  .edit-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .edit-actions .btn-danger {
+    margin-left: 0;
+  }
+}
