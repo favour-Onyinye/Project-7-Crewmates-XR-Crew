@@ -1,3 +1,4 @@
+import { calculateCrewSuccess } from '../lib/crewStats'
 
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -45,6 +46,9 @@ function CrewGallery() {
     }
   }, [])
 
+  const crewSuccess = calculateCrewSuccess(crewmates)
+
+
   if (loading) {
     return (
       <div className="page">
@@ -80,6 +84,16 @@ function CrewGallery() {
         Add Crewmate
       </Link>
 
+      <div className="gallery-score">
+        <span>Crew Success Score</span>
+
+        <strong>
+          {crewSuccess.score}/100
+        </strong>
+
+        <span>{crewSuccess.level} Team</span>
+      </div>
+
       {crewmates.length === 0 ? (
         <div className="placeholder-card">
           <Users size={40} />
@@ -87,7 +101,9 @@ function CrewGallery() {
           <p>Create your first XR team member!</p>
         </div>
       ) : (
-        <div className="crew-grid">
+        
+<div className={`crew-grid crew-${crewSuccess.level.toLowerCase()}`} >
+
           {crewmates.map((crewmate) => (
             <div
               className="crew-card"

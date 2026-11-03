@@ -4,6 +4,8 @@ import { useNavigate } from 'react-router-dom'
 import { UserPlus } from 'lucide-react'
 import { supabase } from '../lib/supabaseClient'
 
+import { roleSpecialties} from '../lib/crewOptions'
+
 function CreateCrewmate() {
   const navigate = useNavigate()
 
@@ -18,14 +20,26 @@ function CreateCrewmate() {
   const [loading, setLoading] = useState(false)
   const [message, setMessage] = useState('')
 
+  
   const handleChange = (event) => {
     const { name, value } = event.target
 
-    setFormData((previous) => ({
-      ...previous,
-      [name]: value
-    }))
+    setFormData((previous) => {
+      if (name === 'role') {
+        return {
+          ...previous,
+          role: value,
+          specialty: roleSpecialties[value][0]
+        }
+      }
+
+      return {
+        ...previous,
+        [name]: value
+      }
+    })
   }
+
 
   const handleSubmit = async (event) => {
     event.preventDefault()
@@ -112,8 +126,11 @@ function CreateCrewmate() {
           </select>
         </div>
 
+        
         <div className="form-group">
-          <label htmlFor="specialty">Specialty</label>
+          <label htmlFor="specialty">
+            Specialty
+          </label>
 
           <select
             id="specialty"
@@ -121,17 +138,23 @@ function CreateCrewmate() {
             value={formData.specialty}
             onChange={handleChange}
           >
-            <option value="Unity">Unity</option>
-            <option value="Unreal Engine">
-              Unreal Engine
-            </option>
-            <option value="Blender">Blender</option>
-            <option value="UI/UX">UI/UX</option>
-            <option value="AR Development">
-              AR Development
-            </option>
+            {roleSpecialties[formData.role].map(
+              (specialty) => (
+                <option
+                  key={specialty}
+                  value={specialty}
+                >
+                  {specialty}
+                </option>
+              )
+            )}
           </select>
+
+          <small className="field-hint">
+            Specialties are based on the selected team role.
+          </small>
         </div>
+
 
         <div className="form-group">
           <label>Experience Level</label>

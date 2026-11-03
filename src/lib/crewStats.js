@@ -52,3 +52,66 @@ export function calculateCrewStats(crewmates) {
     roleCounts
   }
 }
+
+export function calculateCrewSuccess(crewmates) {
+  if (crewmates.length === 0) {
+    return {
+      score: 0,
+      level: 'Building',
+      message: 'Create your first crewmate!'
+    }
+  }
+
+  const uniqueRoles = new Set(
+    crewmates.map((crew) => crew.role)
+  ).size
+
+  const uniqueSpecialties = new Set(
+    crewmates.map((crew) => crew.specialty)
+  ).size
+
+  const expertCount = crewmates.filter(
+    (crew) => crew.experience === 'Expert'
+  ).length
+
+  const rolePoints = Math.min(
+    uniqueRoles * 10,
+    40
+  )
+
+  const specialtyPoints = Math.min(
+    uniqueSpecialties * 10,
+    40
+  )
+
+  const expertPoints = Math.min(
+    expertCount * 10,
+    20
+  )
+
+  const score =
+    rolePoints + specialtyPoints + expertPoints
+
+  if (score >= 75) {
+    return {
+      score,
+      level: 'Elite',
+      message: 'Your XR crew is mission-ready!'
+    }
+  }
+
+  if (score >= 45) {
+    return {
+      score,
+      level: 'Growing',
+      message: 'Your team is becoming stronger!'
+    }
+  }
+
+  return {
+    score,
+    level: 'Building',
+    message: 'Recruit more specialists!'
+  }
+}
+

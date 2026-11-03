@@ -11,7 +11,7 @@ import {
 } from 'lucide-react'
 
 import { supabase } from '../lib/supabaseClient'
-import { calculateCrewStats } from '../lib/crewStats'
+import { calculateCrewStats, calculateCrewSuccess } from '../lib/crewStats'
 
 function Home() {
   const [crewmates, setCrewmates] = useState([])
@@ -58,6 +58,9 @@ function Home() {
   }, [refreshKey])
 
   const stats = calculateCrewStats(crewmates)
+
+  const crewSuccess = calculateCrewSuccess(crewmates)
+
 
   const statCards = [
     {
@@ -149,6 +152,57 @@ function Home() {
                   </div>
                 )
               })}
+            </div>
+          </section>
+          
+          <section className="dashboard-section">
+            <div className="section-heading">
+              <h2>Crew Success Score</h2>
+              <p>
+                Discover how prepared your team is
+                for its next XR mission.
+              </p>
+            </div>
+
+            <div
+              className={`success-card ${crewSuccess.level.toLowerCase()}`}
+            >
+              <div className="success-header">
+                <div>
+                  <span className="eyebrow">
+                    TEAM READINESS
+                  </span>
+
+                  <h3>{crewSuccess.level} Crew</h3>
+                  <p>{crewSuccess.message}</p>
+                </div>
+
+                <div className="success-number">
+                  {crewSuccess.score}
+                  <span>/100</span>
+                </div>
+              </div>
+
+              <div
+                className="success-track"
+                role="progressbar"
+                aria-label="Crew success score"
+                aria-valuenow={crewSuccess.score}
+                aria-valuemin={0}
+                aria-valuemax={100}
+              >
+                <div
+                  className="success-fill"
+                  style={{
+                    width: `${crewSuccess.score}%`
+                  }}
+                />
+              </div>
+
+              <p className="success-caption">
+                Score based on role diversity,
+                specialty diversity, and expert members.
+              </p>
             </div>
           </section>
 

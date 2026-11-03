@@ -1,12 +1,7 @@
 
 import { useEffect, useState } from 'react'
 import { Link, useParams, useNavigate } from 'react-router-dom'
-import {
-  ArrowLeft,
-  Save,
-  CheckCircle,
-  Trash2
-} from 'lucide-react'
+import { ArrowLeft, Save, CheckCircle, Trash2 } from 'lucide-react'
 
 import { supabase } from '../lib/supabaseClient'
 
@@ -81,16 +76,28 @@ function EditCrewmate() {
     }
   }, [id])
 
+  
   const handleChange = (event) => {
     const { name, value } = event.target
 
-    setFormData((previous) => ({
-      ...previous,
-      [name]: value
-    }))
+    setFormData((previous) => {
+      if (name === 'role') {
+        return {
+          ...previous,
+          role: value,
+          specialty: roleSpecialties[value][0]
+        }
+      }
+
+      return {
+        ...previous,
+        [name]: value
+      }
+    })
 
     setSuccess('')
   }
+
 
   const handleSubmit = async (event) => {
     event.preventDefault()
@@ -101,6 +108,19 @@ function EditCrewmate() {
       setError('Crewmate name cannot be empty.')
       return
     }
+
+
+    if (
+      !roleSpecialties[formData.role]?.includes(
+        formData.specialty
+      )
+    ) {
+      setError(
+        'Please select a valid specialty for this role.'
+      )
+      return
+    }
+
 
     setSaving(true)
     setError('')
@@ -257,6 +277,7 @@ function EditCrewmate() {
           </select>
         </div>
 
+        
         <div className="form-group">
           <label htmlFor="specialty">
             Specialty
@@ -268,17 +289,26 @@ function EditCrewmate() {
             value={formData.specialty}
             onChange={handleChange}
           >
-            <option value="Unity">Unity</option>
-            <option value="Unreal Engine">
-              Unreal Engine
-            </option>
-            <option value="Blender">Blender</option>
-            <option value="UI/UX">UI/UX</option>
-            <option value="AR Development">
-              AR Development
-            </option>
+            {[
+              ...new Set([
+                formData.specialty,
+                ...(roleSpecialties[formData.role] || [])
+              ])
+            ].filter(Boolean).map((specialty) => (
+              <option
+                key={specialty}
+                value={specialty}
+              >
+                {specialty}
+              </option>
+            ))}
           </select>
+
+          <small className="field-hint">
+            Choose a specialty appropriate for this role.
+          </small>
         </div>
+
 
         <div className="form-group">
           <label>Experience Level</label>
