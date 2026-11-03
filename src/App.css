@@ -562,3 +562,193 @@
     margin-left: 0;
   }
 }
+
+
+/* STEP 10 — XR CREW DASHBOARD */
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 45px;
+}
+
+.dashboard-header h1 {
+  margin: 12px 0;
+}
+
+.dashboard-header p {
+  color: #aeb7cf;
+  line-height: 1.7;
+}
+
+.dashboard-section {
+  margin-bottom: 45px;
+}
+
+.section-heading {
+  margin-bottom: 22px;
+}
+
+.section-heading h2 {
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+
+.section-heading p {
+  color: #aeb7cf;
+  margin: 0;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.stat-card {
+  background: #161b2f;
+  border: 1px solid #303952;
+  border-radius: 16px;
+  padding: 24px;
+  min-width: 0;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  border-color: #a78bfa;
+}
+
+.stat-icon {
+  display: inline-flex;
+  padding: 12px;
+  background: #33265a;
+  border-radius: 12px;
+  color: #c4b5fd;
+  margin-bottom: 18px;
+}
+
+.stat-card p {
+  font-size: 13px;
+  color: #aeb7cf;
+  margin: 0 0 10px;
+}
+
+.stat-card h3 {
+  font-size: clamp(22px, 2.5vw, 32px);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.analytics-card {
+  background: #161b2f;
+  border: 1px solid #303952;
+  border-radius: 16px;
+  padding: 30px;
+}
+
+.progress-item {
+  margin-bottom: 25px;
+}
+
+.progress-item:last-child {
+  margin-bottom: 0;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: #e2e8f0;
+}
+
+.progress-track {
+  width: 100%;
+  height: 12px;
+  background: #30374c;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+.progress-fill.beginner {
+  background: #06b6d4;
+}
+
+.progress-fill.intermediate {
+  background: #8b5cf6;
+}
+
+.progress-fill.expert {
+  background: #c084fc;
+}
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.quick-action-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: #161b2f;
+  border: 1px solid #303952;
+  border-radius: 16px;
+  padding: 28px;
+  transition: border-color 0.2s;
+}
+
+.quick-action-card:hover {
+  border-color: #a78bfa;
+}
+
+.quick-action-card > svg {
+  color: #a78bfa;
+}
+
+.quick-action-card h3 {
+  margin: 18px 0 8px;
+}
+
+.quick-action-card p {
+  color: #aeb7cf;
+  line-height: 1.6;
+}
+
+.quick-action-card > svg:last-child {
+  margin-top: auto;
+  align-self: flex-end;
+}
+
+@media (max-width: 1100px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .stats-grid,
+  .quick-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .analytics-card {
+    padding: 20px;
+  }
+
+  .progress-label {
+    flex-wrap: wrap;
+  }
+}
