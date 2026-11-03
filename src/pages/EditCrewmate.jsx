@@ -1,9 +1,15 @@
-
 import { useEffect, useState } from 'react'
 import { Link, useParams, useNavigate } from 'react-router-dom'
-import { ArrowLeft, Save, CheckCircle, Trash2 } from 'lucide-react'
+import {
+  ArrowLeft,
+  Save,
+  CheckCircle,
+  Trash2
+} from 'lucide-react'
 
 import { supabase } from '../lib/supabaseClient'
+import { roleSpecialties } from '../lib/crewOptions'
+
 
 function EditCrewmate() {
   const { id } = useParams()
